@@ -1,8 +1,13 @@
 # Changelog
 
-## [Unreleased] — 0.2.0
+## v0.2.0 - 2026-12-19
+
+Initial tagged release with bKash and SSLCommerz providers, payment lifecycle and webhook handling. The test suite supports Pest 4 and 5. Live provider transactions were not tested in this release check.
+
+## \[Unreleased\] — 0.2.0
 
 ### Added
+
 - **bKash (Tokenized Checkout) provider** — full surface: create/execute/status/search/refund, agreements (create/charge/cancel), authorize+capture+void, B2B payout init+execute.
 - **SSLCommerz v4 provider** — full surface: hosted redirect + embedded popup, gateway-specific deep links, IPN with 3-layer defense (IP allowlist + MD5 signature + validator recheck), refund initiate + query, multi-currency (BDT/USD/EUR/GBP/INR/SGD/MYR), cart line items, EMI, `value_a..value_d` passthrough.
 - **4 new capability contracts**: `SupportsAuthCapture`, `SupportsPayout`, `SupportsEmi`, `SupportsEmbeddedCheckout`.
@@ -17,16 +22,19 @@
 - Fixture-based tests for all provider endpoints (bKash + SSLCommerz) using Guzzle `MockHandler`.
 
 ### Security
+
 - Added `app_secret`, `store_passwd`, `id_token`, `refresh_token` to `payify.http.mask_keys` default masking list.
 - IP allowlist (configurable) + MD5 signature verify + validator recheck on SSLCommerz IPN.
 - Token refresh auto-retry (once) on bKash `2079 Invalid app Token`.
 
 ### Compatibility
+
 - Fully additive. Phase 1 contracts, DTOs, events, migrations, and commands unchanged except `Customer` + `PaymentRequest` DTO extensions (additive, default-null — existing code continues to work).
 
-## [0.1.0]
+## \[0.1.0\]
 
 ### Added
+
 - Driver-based core framework: `PayifyManager`, `AbstractDriver`, `FakeDriver`.
 - Unified DTOs: `PaymentRequest`, `PaymentResponse`, `RefundRequest`, `RefundResponse`, `StatusResponse`, `WebhookPayload`, `TokenResponse`, `Customer`.
 - `Transaction` Eloquent model with UUID PK, polymorphic `payable`, soft deletes, lifecycle helpers.
